@@ -1,0 +1,7 @@
+# Build output
+target/
+**/target/
+
+# Editor and OS clutter
+*.swp
+.DS_Store

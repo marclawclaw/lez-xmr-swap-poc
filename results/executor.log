@@ -1,0 +1,262 @@
+# XMR/LEZ escrow scenarios (t0 = 100, t1 = 200; every escrow action is one guest execution)
+
+--- honest-claim [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27908 cycles)
+  t= 30 Maker claim: ok (978336 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- honest-claim [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27912 cycles)
+  t= 30 Maker claim: ok (960415 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- honest-claim [hardened]
+  t= 10 Taker lock: ok (3793521 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27916 cycles)
+  t= 30 Maker claim: ok (960419 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- honest-refund [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker refund: ok (978332 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- honest-refund [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker refund: ok (960411 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- honest-refund [hardened]
+  t= 10 Taker lock: ok (3796936 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker refund: ok (960415 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-wrong-secret [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27908 cycles)
+  t= 30 Maker claim: REJECTED WrongSecret (961172 cycles)
+  t=200 Taker refund: ok (978335 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-wrong-secret [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27912 cycles)
+  t= 30 Maker claim: REJECTED WrongSecret (943030 cycles)
+  t=200 Taker refund: ok (960414 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-wrong-secret [hardened]
+  t= 10 Taker lock: ok (3801617 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27916 cycles)
+  t= 30 Maker claim: REJECTED WrongSecret (943034 cycles)
+  t=200 Taker refund: ok (960418 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-rogue-key [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27908 cycles)
+  t= 30 Maker claim: REJECTED WrongSecret (961172 cycles)
+  t=200 Taker refund: ok (978335 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-rogue-key [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27912 cycles)
+  t= 30 Maker claim: REJECTED WrongSecret (943030 cycles)
+  t=200 Taker refund: ok (960414 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-rogue-key [hardened]
+  t= 10 Taker lock: REJECTED BadPok (3770727 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Nobody: nothing moved
+
+--- taker-rogue-key/maker-online [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+          Taker sweeps the XMR at once with p (it controls the joint key)
+  t= 20 Taker refund: REJECTED WrongSecret (961168 cycles)
+  t=100 Maker claim: ok (978336 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- taker-rogue-key/maker-online [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+          Taker sweeps the XMR at once with p (it controls the joint key)
+  t= 20 Taker refund: REJECTED WrongSecret (943026 cycles)
+  t=100 Maker claim: ok (960415 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- taker-rogue-key/maker-online [hardened]
+  t= 10 Taker lock: REJECTED BadPok (2871272 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Nobody: nothing moved
+
+--- taker-rogue-key/maker-offline [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+          Taker sweeps the XMR at once with p (it controls the joint key)
+  t= 20 Taker refund: REJECTED WrongSecret (961168 cycles)
+          Maker is offline until after t1
+  t=250 Maker claim: REJECTED TooLate (20970 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Taker: maker loses XMR, LEZ stuck
+
+--- taker-rogue-key/maker-offline [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+          Taker sweeps the XMR at once with p (it controls the joint key)
+  t= 20 Taker refund: REJECTED WrongSecret (943026 cycles)
+          Maker is offline until after t1
+  t=250 Maker claim: REJECTED TooLate (20974 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Taker: maker loses XMR, LEZ stuck
+
+--- taker-rogue-key/maker-offline [hardened]
+  t= 10 Taker lock: REJECTED BadPok (2872076 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Nobody: nothing moved
+
+--- honest/maker-offline [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+          Maker is offline until after t1
+  t=200 Taker refund: ok (978335 cycles)
+  t=250 Maker claim: REJECTED WrongStage (25478 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- honest/maker-offline [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+          Maker is offline until after t1
+  t=200 Taker refund: ok (960414 cycles)
+  t=250 Maker claim: REJECTED WrongStage (25482 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- honest/maker-offline [hardened]
+  t= 10 Taker lock: ok (3800449 cycles)
+          Maker locks XMR to S_T + S_M
+          Maker is offline until after t1
+  t=200 Taker refund: ok (960418 cycles)
+  t=250 Maker claim: REJECTED WrongStage (25486 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Maker: fair: swap unwound
+
+--- maker-torsion [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M (has a torsion component: monero-wallet-rpc would refuse; modelled as sent anyway)
+  t= 20 Taker set_ready: ok (27908 cycles)
+  t= 30 Maker claim: ok (978336 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Nobody: taker loses LEZ, XMR burnt
+
+--- maker-torsion [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M (has a torsion component: monero-wallet-rpc would refuse; modelled as sent anyway)
+  t= 20 Taker set_ready: ok (27912 cycles)
+  t= 30 Maker claim: REJECTED WrongSecret (943030 cycles)
+  t=200 Taker refund: ok (960414 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Nobody: maker loses XMR (burnt)
+
+--- maker-torsion [hardened]
+  t= 10 Taker lock: REJECTED TorsionOrIdentityPoint (1955472 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Nobody: nothing moved
+
+--- taker-torsion [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M (has a torsion component: monero-wallet-rpc would refuse; modelled as sent anyway)
+  t= 20 Taker refund: ok (978332 cycles)
+  => LEZ paid to Taker; joint XMR spendable by Nobody: maker loses XMR (burnt)
+
+--- taker-torsion [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M (has a torsion component: monero-wallet-rpc would refuse; modelled as sent anyway)
+  t= 20 Taker refund: REJECTED WrongSecret (943026 cycles)
+  t=100 Maker claim: ok (960415 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Nobody: taker loses LEZ, XMR burnt
+
+--- taker-torsion [hardened]
+  t= 10 Taker lock: REJECTED TorsionOrIdentityPoint (991514 cycles)
+  => LEZ paid to Nobody; joint XMR spendable by Nobody: nothing moved
+
+--- non-canonical-scalar [naive]
+  t= 10 Taker lock: ok (28842 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27908 cycles)
+  t= 30 Maker claim: ok (978336 cycles)
+          published scalar bytes are s_M + l; canonical parse succeeds: false. A taker that reduces mod l still gets s_M; a taker that insists on canonical input (as Monero's sc_check does) is stuck until it reduces.
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- non-canonical-scalar [strict-only]
+  t= 10 Taker lock: ok (28846 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27912 cycles)
+  t= 30 Maker claim: REJECTED NonCanonicalScalar (22109 cycles)
+  t= 31 Maker claim: ok (960415 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+--- non-canonical-scalar [hardened]
+  t= 10 Taker lock: ok (3790497 cycles)
+          Maker locks XMR to S_T + S_M
+  t= 20 Taker set_ready: ok (27916 cycles)
+  t= 30 Maker claim: REJECTED NonCanonicalScalar (22113 cycles)
+  t= 31 Maker claim: ok (960419 cycles)
+  => LEZ paid to Maker; joint XMR spendable by Taker: fair: swap completed
+
+## Outcomes
+
+| scenario | policy | LEZ paid to | joint XMR spendable by | outcome |
+|---|---|---|---|---|
+| honest-claim | naive | Maker | Taker | fair: swap completed |
+| honest-claim | strict-only | Maker | Taker | fair: swap completed |
+| honest-claim | hardened | Maker | Taker | fair: swap completed |
+| honest-refund | naive | Taker | Maker | fair: swap unwound |
+| honest-refund | strict-only | Taker | Maker | fair: swap unwound |
+| honest-refund | hardened | Taker | Maker | fair: swap unwound |
+| maker-wrong-secret | naive | Taker | Maker | fair: swap unwound |
+| maker-wrong-secret | strict-only | Taker | Maker | fair: swap unwound |
+| maker-wrong-secret | hardened | Taker | Maker | fair: swap unwound |
+| maker-rogue-key | naive | Taker | Maker | fair: swap unwound |
+| maker-rogue-key | strict-only | Taker | Maker | fair: swap unwound |
+| maker-rogue-key | hardened | Nobody | Nobody | nothing moved |
+| taker-rogue-key/maker-online | naive | Maker | Taker | fair: swap completed |
+| taker-rogue-key/maker-online | strict-only | Maker | Taker | fair: swap completed |
+| taker-rogue-key/maker-online | hardened | Nobody | Nobody | nothing moved |
+| taker-rogue-key/maker-offline | naive | Nobody | Taker | maker loses XMR, LEZ stuck |
+| taker-rogue-key/maker-offline | strict-only | Nobody | Taker | maker loses XMR, LEZ stuck |
+| taker-rogue-key/maker-offline | hardened | Nobody | Nobody | nothing moved |
+| honest/maker-offline | naive | Taker | Maker | fair: swap unwound |
+| honest/maker-offline | strict-only | Taker | Maker | fair: swap unwound |
+| honest/maker-offline | hardened | Taker | Maker | fair: swap unwound |
+| maker-torsion | naive | Maker | Nobody | taker loses LEZ, XMR burnt |
+| maker-torsion | strict-only | Taker | Nobody | maker loses XMR (burnt) |
+| maker-torsion | hardened | Nobody | Nobody | nothing moved |
+| taker-torsion | naive | Taker | Nobody | maker loses XMR (burnt) |
+| taker-torsion | strict-only | Maker | Nobody | taker loses LEZ, XMR burnt |
+| taker-torsion | hardened | Nobody | Nobody | nothing moved |
+| non-canonical-scalar | naive | Maker | Taker | fair: swap completed |
+| non-canonical-scalar | strict-only | Maker | Taker | fair: swap completed |
+| non-canonical-scalar | hardened | Maker | Taker | fair: swap completed |
+
+PoK versus torsion: an Ed25519 signature for S + T (T of order 8) passed verify_strict in the guest after 2 signing attempt(s): Ok("accepted"). The explicit point check on the same key: Err(TorsionOrIdentityPoint).
+
+## Executor cycles (session.cycles(), what LEZ meters), per single execution
+
+| operation | patched dalek (as LEZ) | % of 10M block cap | upstream dalek | ratio |
+|---|---|---|---|---|
+| noop (guest entry, serde in/out) | 6340 | 0.06% | 6341 | 1.0x |
+| mul_base only | 932944 | 9.33% | 3191259 | 3.4x |
+| strict check s*B == S | 937869 | 9.38% | 3196109 | 3.4x |
+| point check (decode, canonical, torsion-free) | 974761 | 9.75% | 3437956 | 3.5x |
+| Ed25519 verify_strict (PoK) | 946192 | 9.46% | 3696205 | 3.9x |
+| lock, hardened (2 point checks + 2 PoKs) | 3808572 | 38.09% | 14250538 | 3.7x |
+| lock, naive (no checks) | 28842 | 0.29% | 28844 | 1.0x |
+| claim, hardened | 960419 | 9.60% | 3218660 | 3.4x |
+| refund after t1, hardened | 960418 | 9.60% | 3218658 | 3.4x |
+| claim, naive (cofactored compare) | 978336 | 9.78% | 3286129 | 3.4x |

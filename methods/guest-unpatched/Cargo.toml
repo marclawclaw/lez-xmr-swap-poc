@@ -1,0 +1,22 @@
+[package]
+name = "guest-unpatched"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Same source as ../guest, built against upstream curve25519-dalek without the
+# risc0 accelerator patch, to show what the patch is worth.
+[workspace]
+
+[[bin]]
+name = "guest-unpatched"
+path = "../guest/src/main.rs"
+
+[dependencies]
+risc0-zkvm = { version = "=3.1.0", default-features = false, features = ["std"] }
+curve25519-dalek = { version = "4.1.3", default-features = false, features = ["alloc"] }
+ed25519-dalek = { version = "2.2.0", default-features = false }
+xmr-lez-core = { path = "../../core" }
+
+[profile.release]
+lto = "thin"
