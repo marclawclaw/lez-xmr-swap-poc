@@ -1,0 +1,587 @@
+diff --git a/lez/escrow/methods/guest/Cargo.lock b/lez/escrow/methods/guest/Cargo.lock
+index 1ebd312d..15f87b87 100644
+--- a/lez/escrow/methods/guest/Cargo.lock
++++ b/lez/escrow/methods/guest/Cargo.lock
+@@ -538,6 +538,16 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "crypto-bigint"
++version = "0.5.5"
++source = "git+https://github.com/risc0/RustCrypto-crypto-bigint?rev=3ab63a6f1048833f7047d5a50532e4a4cc789384#3ab63a6f1048833f7047d5a50532e4a4cc789384"
++dependencies = [
++ "getrandom 0.2.17",
++ "subtle",
++ "zeroize",
++]
++
+ [[package]]
+ name = "crypto-common"
+ version = "0.1.7"
+@@ -567,6 +577,32 @@ dependencies = [
+  "cmov",
+ ]
+ 
++[[package]]
++name = "curve25519-dalek"
++version = "4.1.3"
++source = "git+https://github.com/risc0/curve25519-dalek?rev=385adda1fa3b66d9aaa8b8fcc99ddc324d33ba32#385adda1fa3b66d9aaa8b8fcc99ddc324d33ba32"
++dependencies = [
++ "cfg-if",
++ "cpufeatures 0.2.17",
++ "crypto-bigint",
++ "curve25519-dalek-derive",
++ "fiat-crypto",
++ "hex",
++ "rustc_version",
++ "subtle",
++ "zeroize",
++]
++
++[[package]]
++name = "curve25519-dalek-derive"
++version = "0.1.1"
++source = "git+https://github.com/risc0/curve25519-dalek?rev=385adda1fa3b66d9aaa8b8fcc99ddc324d33ba32#385adda1fa3b66d9aaa8b8fcc99ddc324d33ba32"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
+ [[package]]
+ name = "darling"
+ version = "0.23.0"
+@@ -751,6 +787,12 @@ version = "1.0.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+ 
++[[package]]
++name = "fiat-crypto"
++version = "0.2.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
++
+ [[package]]
+ name = "find-msvc-tools"
+ version = "0.1.9"
+@@ -1014,21 +1056,22 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "lez-escrow"
++name = "lez-escrow-b"
+ version = "0.0.0"
+ dependencies = [
+  "borsh",
++ "curve25519-dalek",
+  "lee_core",
+  "sha2",
+  "thiserror",
+ ]
+ 
+ [[package]]
+-name = "lez-escrow-guest"
++name = "lez-escrow-b-guest"
+ version = "0.0.0"
+ dependencies = [
+  "lee_core",
+- "lez-escrow",
++ "lez-escrow-b",
+  "risc0-zkvm",
+ ]
+ 
+@@ -2170,13 +2213,3 @@ name = "zmij"
+ version = "1.0.21"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+-
+-[[patch.unused]]
+-name = "crypto-bigint"
+-version = "0.5.5"
+-source = "git+https://github.com/risc0/RustCrypto-crypto-bigint?rev=3ab63a6f1048833f7047d5a50532e4a4cc789384#3ab63a6f1048833f7047d5a50532e4a4cc789384"
+-
+-[[patch.unused]]
+-name = "curve25519-dalek"
+-version = "4.1.3"
+-source = "git+https://github.com/risc0/curve25519-dalek?rev=385adda1fa3b66d9aaa8b8fcc99ddc324d33ba32#385adda1fa3b66d9aaa8b8fcc99ddc324d33ba32"
+diff --git a/lez/escrow/methods/guest/Cargo.toml b/lez/escrow/methods/guest/Cargo.toml
+index 9fcb0581..72465bae 100644
+--- a/lez/escrow/methods/guest/Cargo.toml
++++ b/lez/escrow/methods/guest/Cargo.toml
+@@ -1,7 +1,7 @@
+ [workspace]
+ 
+ [package]
+-name = "lez-escrow-guest"
++name = "lez-escrow-b-guest"
+ version = "0.0.0"
+ edition = "2024"
+ rust-version = "1.94"
+@@ -9,12 +9,12 @@ publish = false
+ license = "MIT OR Apache-2.0"
+ 
+ [[bin]]
+-name = "lez_escrow"
+-path = "src/bin/lez_escrow.rs"
++name = "lez_escrow_b"
++path = "src/bin/lez_escrow_b.rs"
+ 
+ [dependencies]
+ lee_core = { version = "=0.1.0", git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1" }
+-lez-escrow = { version = "=0.0.0", path = "../../program" }
++lez-escrow = { package = "lez-escrow-b", version = "=0.0.0", path = "../../program" }
+ risc0-zkvm = { version = "=3.1.0", default-features = false, features = ["std"] }
+ 
+ # The program loader stores the user ELF in 96 KiB segments, one transaction
+diff --git a/lez/escrow/methods/guest/src/bin/lez_escrow.rs b/lez/escrow/methods/guest/src/bin/lez_escrow_b.rs
+similarity index 100%
+rename from lez/escrow/methods/guest/src/bin/lez_escrow.rs
+rename to lez/escrow/methods/guest/src/bin/lez_escrow_b.rs
+diff --git a/lez/escrow/program/Cargo.lock b/lez/escrow/program/Cargo.lock
+index 05a05f14..b3812e5a 100644
+--- a/lez/escrow/program/Cargo.lock
++++ b/lez/escrow/program/Cargo.lock
+@@ -568,6 +568,32 @@ dependencies = [
+  "cmov",
+ ]
+ 
++[[package]]
++name = "curve25519-dalek"
++version = "4.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
++dependencies = [
++ "cfg-if",
++ "cpufeatures 0.2.17",
++ "curve25519-dalek-derive",
++ "fiat-crypto",
++ "rustc_version",
++ "subtle",
++ "zeroize",
++]
++
++[[package]]
++name = "curve25519-dalek-derive"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
+ [[package]]
+ name = "darling"
+ version = "0.23.0"
+@@ -752,6 +778,12 @@ version = "1.0.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+ 
++[[package]]
++name = "fiat-crypto"
++version = "0.2.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
++
+ [[package]]
+ name = "find-msvc-tools"
+ version = "0.1.9"
+@@ -1054,10 +1086,11 @@ dependencies = [
+ ]
+ 
+ [[package]]
+-name = "lez-escrow"
++name = "lez-escrow-b"
+ version = "0.0.0"
+ dependencies = [
+  "borsh",
++ "curve25519-dalek",
+  "lee_core",
+  "sha2",
+  "thiserror",
+diff --git a/lez/escrow/program/Cargo.toml b/lez/escrow/program/Cargo.toml
+index bb29c5a5..c2a4d584 100644
+--- a/lez/escrow/program/Cargo.toml
++++ b/lez/escrow/program/Cargo.toml
+@@ -1,7 +1,7 @@
+ [workspace]
+ 
+ [package]
+-name = "lez-escrow"
++name = "lez-escrow-b"
+ version = "0.0.0"
+ edition = "2024"
+ rust-version = "1.94"
+@@ -13,6 +13,7 @@ borsh = { version = "=1.6.1", features = ["derive"] }
+ lee_core = { version = "=0.1.0", git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.1" }
+ sha2 = "=0.10.9"
+ thiserror = "=2.0.18"
++curve25519-dalek = { version = "4.1.3", default-features = false, features = ["alloc"] }
+ 
+ [dev-dependencies]
+ # `Response` is `Debug` only with the host feature.
+diff --git a/lez/escrow/program/src/lib.rs b/lez/escrow/program/src/lib.rs
+index 51e31701..142d2d70 100644
+--- a/lez/escrow/program/src/lib.rs
++++ b/lez/escrow/program/src/lib.rs
+@@ -1,5 +1,9 @@
+ //! Native escrow for LEZ v0.4.1: one actor per swap.
+ //!
++//! Patched for a comparison: adds the `XmrScalarReveal` authority, in which
++//! the claim and the refund reveal an Ed25519 key share that the program
++//! checks itself, in place of adaptor signatures and a cross-curve proof.
++//!
+ //! A swap's escrow is one public account, the program-derived account of this
+ //! program's deployed address and the swap id. That account carries two actor
+ //! states: this program's [`EscrowState`] and the native token's balance,
+@@ -27,8 +31,11 @@
+ use std::collections::BTreeSet;
+ 
+ use borsh::{BorshDeserialize, BorshSerialize};
++use curve25519_dalek::{edwards::EdwardsPoint, scalar::Scalar};
+ use lee_core::{
++    NullifierPublicKey,
+     account::{AccountId, Actor},
++    encryption::ViewingPublicKey,
+     native_token::{self, custody_transfer},
+     program::{PdaSeed, ReceiveInput, Response, SyncMessage},
+     signing_key::{KeyType, SigningKeyState},
+@@ -64,6 +71,10 @@ pub const WITNESSED_FEE_BUDGET: u128 = max_fee_for(ESCROW_GAS_LIMIT);
+ 
+ const XMR_CLAIM_PARTIAL_DOMAIN: &[u8] = b"logos.gateway.lez-xmr.claim-partial-commitment.v1\0";
+ 
++/// Domain of the digest of an Ed25519 Monero key share the escrow stores at
++/// initialisation in place of the point (`XmrScalarReveal`).
++const XMR_SHARE_DIGEST_DOMAIN: &[u8] = b"lez-xmr.scalar-reveal.share-digest.v1\0";
++
+ /// `lee::signature::Schnorr`'s key-commitment domain at LEZ v0.4.1
+ /// (`lee/state_machine/src/signature/schnorr.rs`). `lee_core` exposes the
+ /// account-id derivation but not this hash, and the host crate `lee` does not
+@@ -112,6 +123,52 @@ pub enum ClaimAuthority {
+         claim_fee_budget: u128,
+         refund_fee_budget: u128,
+     },
++    /// XMR without adaptor signatures or a cross-curve proof: the claim
++    /// reveals the Maker's Ed25519 spend-key share and the refund the
++    /// Taker's; the program checks each against the digest of its point.
++    XmrScalarReveal {
++        maker_share_digest: [u8; 32],
++        taker_share_digest: [u8; 32],
++        punish_at: u64,
++        /// The escrow is a private PDA of this program (its address was
++        /// checked at initialisation), not the public one.
++        private_escrow: bool,
++        /// The scalar the ending revealed; zero until then. Written to the
++        /// escrow state so the counterparty reads it there, including when
++        /// the escrow is private and only its state note reaches them.
++        revealed_share: [u8; 32],
++    },
++}
++
++/// The keys of a private-PDA escrow, from which the program recomputes its
++/// address at initialisation.
++#[derive(Debug, Clone, PartialEq, Eq, BorshSerialize, BorshDeserialize)]
++pub struct PrivateEscrowKeys {
++    pub npk: [u8; 32],
++    /// ML-KEM-768 encapsulation key, 1184 bytes.
++    pub vpk: ViewingPublicKey,
++}
++
++/// The digest the escrow stores for a share point `S` (compressed Ed25519).
++#[must_use]
++pub fn xmr_share_digest(point: &[u8; 32]) -> [u8; 32] {
++    let mut hasher = Sha256::new();
++    hasher.update(XMR_SHARE_DIGEST_DOMAIN);
++    hasher.update(point);
++    hasher.finalize().into()
++}
++
++/// Whether `share` is a canonical, nonzero scalar whose point `share * B`
++/// has exactly the encoding whose digest is `digest`.
++fn share_opens(share: &[u8; 32], digest: &[u8; 32]) -> bool {
++    let Some(scalar) = Option::<Scalar>::from(Scalar::from_canonical_bytes(*share)) else {
++        return false;
++    };
++    if scalar == Scalar::ZERO {
++        return false;
++    }
++    let point = EdwardsPoint::mul_base(&scalar).compress().to_bytes();
++    xmr_share_digest(&point) == *digest
+ }
+ 
+ impl ClaimAuthority {
+@@ -135,6 +192,7 @@ impl ClaimAuthority {
+                 (claim_aggregate_account_id, claim_fee_budget),
+                 (refund_aggregate_account_id, refund_fee_budget),
+             ],
++            Self::XmrScalarReveal { .. } => Vec::new(),
+         };
+         budgets
+             .into_iter()
+@@ -228,6 +286,35 @@ pub enum Message {
+     PunishNativeXmr {
+         swap_id: [u8; 32],
+     },
++    /// Tag 13 of the scalar-reveal design: no aggregate keys, no DLEQ
++    /// commitments, no fee budgets; the digests of both share points.
++    InitializeNativeXmrScalar {
++        swap_id: [u8; 32],
++        terms_hash: [u8; 32],
++        maker_share_digest: [u8; 32],
++        taker_share_digest: [u8; 32],
++        depositor: AccountId,
++        claimant: AccountId,
++        amount: u128,
++        refund_at: u64,
++        punish_at: u64,
++        /// `Some` for an escrow that is a private PDA of this program.
++        private_escrow: Option<PrivateEscrowKeys>,
++    },
++    /// Tag 14: the depositor lets the claimant claim. No payload.
++    AuthorizeNativeXmrScalarClaim {
++        swap_id: [u8; 32],
++    },
++    /// Tag 15: reveals the Maker's share; pays the claimant.
++    ClaimNativeXmrScalar {
++        swap_id: [u8; 32],
++        maker_share: [u8; 32],
++    },
++    /// Tag 16: reveals the Taker's share; pays the depositor.
++    RefundNativeXmrScalar {
++        swap_id: [u8; 32],
++        taker_share: [u8; 32],
++    },
+ }
+ 
+ /// Why a delivery was refused. The guest panics with the display text, which
+@@ -252,6 +339,8 @@ pub enum EscrowError {
+     CorruptState,
+     #[error("XMR claim partial does not open the committed value")]
+     WrongClaimPartial,
++    #[error("XMR key share does not open the stored digest")]
++    WrongShare,
+ }
+ 
+ /// The seed of a swap's escrow account under this program.
+@@ -356,6 +445,20 @@ fn valid_claim_authority(
+                 && claim_partial_commitment != [0; 32]
+                 && punish_at != 0
+         }
++        ClaimAuthority::XmrScalarReveal {
++            maker_share_digest,
++            taker_share_digest,
++            punish_at,
++            private_escrow: _,
++            revealed_share,
++        } => {
++            depositor != claimant
++                && maker_share_digest != [0; 32]
++                && taker_share_digest != [0; 32]
++                && maker_share_digest != taker_share_digest
++                && punish_at != 0
++                && revealed_share == [0; 32]
++        }
+     }
+ }
+ 
+@@ -393,12 +496,23 @@ impl Delivery<'_> {
+     }
+ 
+     fn state(&self, swap_id: &[u8; 32]) -> Result<EscrowState, EscrowError> {
+-        self.require_escrow_of(swap_id)?;
+         if self.input.pre_state.is_empty() {
++            self.require_escrow_of(swap_id)?;
+             return Err(EscrowError::WrongStatus);
+         }
+         let state: EscrowState =
+             borsh::from_slice(&self.input.pre_state).map_err(|_| EscrowError::CorruptState)?;
++        // A private escrow's address was checked when its state was written;
++        // only this program writes this actor state.
++        if !matches!(
++            state.claim_authority,
++            ClaimAuthority::XmrScalarReveal {
++                private_escrow: true,
++                ..
++            }
++        ) {
++            self.require_escrow_of(swap_id)?;
++        }
+         if state.version != ESCROW_STATE_VERSION {
+             return Err(EscrowError::UnsupportedVersion);
+         }
+@@ -428,7 +542,48 @@ fn initialize(
+     amount: u128,
+     refund_at: u64,
+ ) -> Result<Response, EscrowError> {
+-    delivery.require_escrow_of(&swap_id)?;
++    initialize_at(
++        delivery,
++        swap_id,
++        terms_hash,
++        claim_authority,
++        depositor,
++        claimant,
++        amount,
++        refund_at,
++        None,
++    )
++}
++
++#[allow(clippy::too_many_arguments)]
++fn initialize_at(
++    delivery: &Delivery<'_>,
++    swap_id: [u8; 32],
++    terms_hash: [u8; 32],
++    claim_authority: ClaimAuthority,
++    depositor: AccountId,
++    claimant: AccountId,
++    amount: u128,
++    refund_at: u64,
++    private_escrow: Option<&PrivateEscrowKeys>,
++) -> Result<Response, EscrowError> {
++    match private_escrow {
++        None => delivery.require_escrow_of(&swap_id)?,
++        Some(keys) => {
++            if keys.vpk.to_bytes().len() != ViewingPublicKey::LEN {
++                return Err(EscrowError::AccountBinding);
++            }
++            let address = AccountId::for_private_pda(
++                &delivery.program(),
++                &escrow_seed(&swap_id),
++                &NullifierPublicKey(keys.npk),
++                &keys.vpk,
++            );
++            if address != delivery.escrow() {
++                return Err(EscrowError::AccountBinding);
++            }
++        }
++    }
+     if !delivery.input.pre_state.is_empty() {
+         return Err(EscrowError::WrongStatus);
+     }
+@@ -614,7 +769,10 @@ pub fn handle(input: &ReceiveInput, message: Message) -> Result<Response, Escrow
+         Message::RefundNative { swap_id } => {
+             let mut state = delivery.state(&swap_id)?;
+             require_status(&state, &[EscrowStatus::Funded])?;
+-            if matches!(state.claim_authority, ClaimAuthority::XmrDualAdaptor { .. }) {
++            if matches!(
++                state.claim_authority,
++                ClaimAuthority::XmrDualAdaptor { .. } | ClaimAuthority::XmrScalarReveal { .. }
++            ) {
+                 return Err(EscrowError::WrongClaimAuthority);
+             }
+             state.status = EscrowStatus::Refunded;
+@@ -689,7 +847,9 @@ pub fn handle(input: &ReceiveInput, message: Message) -> Result<Response, Escrow
+                 &state,
+                 &[EscrowStatus::Funded, EscrowStatus::XmrClaimAuthorized],
+             )?;
+-            let ClaimAuthority::XmrDualAdaptor { punish_at, .. } = state.claim_authority else {
++            let (ClaimAuthority::XmrDualAdaptor { punish_at, .. }
++            | ClaimAuthority::XmrScalarReveal { punish_at, .. }) = state.claim_authority
++            else {
+                 return Err(EscrowError::WrongClaimAuthority);
+             };
+             delivery.require_signed_by(state.claimant)?;
+@@ -698,6 +858,100 @@ pub fn handle(input: &ReceiveInput, message: Message) -> Result<Response, Escrow
+                 .send(delivery.pay(&state, state.claimant))
+                 .timestamp_window(punish_at..))
+         }
++        Message::InitializeNativeXmrScalar {
++            swap_id,
++            terms_hash,
++            maker_share_digest,
++            taker_share_digest,
++            depositor,
++            claimant,
++            amount,
++            refund_at,
++            punish_at,
++            private_escrow,
++        } => {
++            if punish_at <= refund_at {
++                return Err(EscrowError::InvalidTerms);
++            }
++            initialize_at(
++                &delivery,
++                swap_id,
++                terms_hash,
++                ClaimAuthority::XmrScalarReveal {
++                    maker_share_digest,
++                    taker_share_digest,
++                    punish_at,
++                    private_escrow: private_escrow.is_some(),
++                    revealed_share: [0; 32],
++                },
++                depositor,
++                claimant,
++                amount,
++                refund_at,
++                private_escrow.as_ref(),
++            )
++        }
++        Message::AuthorizeNativeXmrScalarClaim { swap_id } => {
++            let mut state = delivery.state(&swap_id)?;
++            require_status(&state, &[EscrowStatus::Funded])?;
++            if !matches!(state.claim_authority, ClaimAuthority::XmrScalarReveal { .. }) {
++                return Err(EscrowError::WrongClaimAuthority);
++            }
++            delivery.require_signed_by(state.depositor)?;
++            state.status = EscrowStatus::XmrClaimAuthorized;
++            Ok(store(&state).timestamp_window(..state.refund_at))
++        }
++        Message::ClaimNativeXmrScalar {
++            swap_id,
++            maker_share,
++        } => {
++            let mut state = delivery.state(&swap_id)?;
++            require_status(&state, &[EscrowStatus::XmrClaimAuthorized])?;
++            let ClaimAuthority::XmrScalarReveal {
++                maker_share_digest,
++                ref mut revealed_share,
++                ..
++            } = state.claim_authority
++            else {
++                return Err(EscrowError::WrongClaimAuthority);
++            };
++            if !share_opens(&maker_share, &maker_share_digest) {
++                return Err(EscrowError::WrongShare);
++            }
++            *revealed_share = maker_share;
++            state.status = EscrowStatus::Claimed;
++            Ok(store(&state)
++                .send(delivery.pay(&state, state.claimant))
++                .timestamp_window(..state.refund_at))
++        }
++        Message::RefundNativeXmrScalar {
++            swap_id,
++            taker_share,
++        } => {
++            let mut state = delivery.state(&swap_id)?;
++            require_status(
++                &state,
++                &[EscrowStatus::Funded, EscrowStatus::XmrClaimAuthorized],
++            )?;
++            let ClaimAuthority::XmrScalarReveal {
++                taker_share_digest,
++                punish_at,
++                ref mut revealed_share,
++                ..
++            } = state.claim_authority
++            else {
++                return Err(EscrowError::WrongClaimAuthority);
++            };
++            if !share_opens(&taker_share, &taker_share_digest) {
++                return Err(EscrowError::WrongShare);
++            }
++            *revealed_share = taker_share;
++            state.status = EscrowStatus::Refunded;
++            store(&state)
++                .send(delivery.pay(&state, state.depositor))
++                .try_timestamp_window(state.refund_at..punish_at)
++                .map_err(|_| EscrowError::InvalidTerms)
++        }
+     }
+ }
+ 

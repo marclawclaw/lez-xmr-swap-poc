@@ -1,0 +1,137 @@
+{
+  "design": "B",
+  "mode": 3,
+  "path": "refund",
+  "dev_mode": true,
+  "outcome": "failed: griefing pushed the Taker's refund past P and the Maker punished",
+  "transactions": [
+    {
+      "label": "tag 13 InitializeNativeXmrScalar",
+      "hash": "1cde5ff7e8c10d53b8049c81f4fff8497e21ae32a8822d23c363d353fb522f53",
+      "kind": "privacy-preserving",
+      "block_id": 3438,
+      "block_timestamp_ms": 1796764738469,
+      "success": true,
+      "tx_bytes": 14362,
+      "gas_exec": 409764,
+      "gas_stor": 237375,
+      "fee_base": 5177112,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 955
+    },
+    {
+      "label": "FundNative",
+      "hash": "c5f01b840fb8df4538d65fd92501bad5b9068663b3536ece052752142439de14",
+      "kind": "privacy-preserving",
+      "block_id": 3439,
+      "block_timestamp_ms": 1796764739469,
+      "success": true,
+      "tx_bytes": 14362,
+      "gas_exec": 409764,
+      "gas_stor": 237375,
+      "fee_base": 5177112,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 963
+    },
+    {
+      "label": "Maker credits one unit to the shared escrow",
+      "hash": "7374a391b803334f56b7841e44ca6671ae72b88752b3d0f4ed6eecea8ef5dea8",
+      "kind": "privacy-preserving",
+      "block_id": 3499,
+      "block_timestamp_ms": 1796764799469,
+      "success": true,
+      "tx_bytes": 14289,
+      "gas_exec": 409764,
+      "gas_stor": 237302,
+      "fee_base": 5176528,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 754
+    },
+    {
+      "label": "tag 17 PunishNativeXmr (after griefing the refund)",
+      "hash": "40887db55c6e1ea878e56fc78a6318a96c8139b69758c7dffaee45fe8251d6a2",
+      "kind": "privacy-preserving",
+      "block_id": 3562,
+      "block_timestamp_ms": 1796764862468,
+      "success": true,
+      "tx_bytes": 14362,
+      "gas_exec": 409764,
+      "gas_stor": 237375,
+      "fee_base": 5177112,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 1454
+    }
+  ],
+  "notes": [
+    "setup: private account funded (1 transactions, in proof)",
+    "setup: private account funded (1 transactions, in proof)",
+    "bypass refused: Maker moves escrow funds without the program: the wallet refused or the sequencer rejected it: Failed to build transaction: Program violated execution rules",
+    "grief: the Maker spent the escrow's note with a one-unit credit (fee 5176528 base, 249 ms to prove)",
+    "grief: the Taker's refund built before the Maker's credit was refused: tag 16 on the spent state: transaction d48642245a1ad38c9627dc95d618e51f896f95d73206e7bd067ba483eb5546fd not included",
+    "grief: the Taker's second refund failed: tag 16 RefundNativeXmrScalar: transaction 113897ef37788989c3d9af12652a2f724f11b634fcfd3a0abc56455b4161be20 not included"
+  ],
+  "windows_ms": [
+    1796764768000,
+    1796764798000,
+    1796764818000
+  ],
+  "scan": null,
+  "setup": {
+    "check_share_us": [
+      89,
+      76
+    ],
+    "make_share_us": [
+      86,
+      58
+    ],
+    "round_bytes": [
+      [
+        "taker to maker: point, proof of knowledge",
+        96
+      ],
+      [
+        "maker to taker: point, proof of knowledge",
+        96
+      ]
+    ]
+  },
+  "proving": [
+    {
+      "label": "tag 13 InitializeNativeXmrScalar",
+      "dev_mode": true,
+      "prove_ms": 451,
+      "peak_rss_mib": 29.12890625,
+      "tx_bytes": 14362,
+      "proof_bytes": 38
+    },
+    {
+      "label": "FundNative",
+      "dev_mode": true,
+      "prove_ms": 408,
+      "peak_rss_mib": 29.12890625,
+      "tx_bytes": 14362,
+      "proof_bytes": 38
+    },
+    {
+      "label": "Maker credits one unit to the shared escrow",
+      "dev_mode": true,
+      "prove_ms": 249,
+      "peak_rss_mib": 29.13671875,
+      "tx_bytes": 14289,
+      "proof_bytes": 38
+    },
+    {
+      "label": "tag 17 PunishNativeXmr (after griefing the refund)",
+      "dev_mode": true,
+      "prove_ms": 446,
+      "peak_rss_mib": 29.19140625,
+      "tx_bytes": 14362,
+      "proof_bytes": 38
+    }
+  ]
+}

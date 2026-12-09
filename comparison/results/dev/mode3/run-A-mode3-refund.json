@@ -1,0 +1,57 @@
+{
+  "design": "A",
+  "mode": 3,
+  "path": "refund",
+  "dev_mode": true,
+  "outcome": "failed: tag 13 on a private escrow PDA is refused: tag 13 InitializeNativeXmr (private escrow): the wallet refused or the sequencer rejected it: Failed to build transaction: Failed to execute program: Guest panicked: escrow: message does not address this swap's escrow account",
+  "transactions": [],
+  "notes": [
+    "setup: private account funded (1 transactions, in proof)",
+    "setup: private account funded (1 transactions, in proof)",
+    "A with a private escrow fails at tag 13: tag 13 InitializeNativeXmr (private escrow): the wallet refused or the sequencer rejected it: Failed to build transaction: Failed to execute program: Guest panicked: escrow: message does not address this swap's escrow account"
+  ],
+  "windows_ms": [
+    1796763862000,
+    1796763892000,
+    1796763912000
+  ],
+  "scan": null,
+  "setup": {
+    "dleq_proof_wire_bytes": 56714,
+    "dleq_prove_us": [
+      258245,
+      259919
+    ],
+    "dleq_verify_us": [
+      250859,
+      255537
+    ],
+    "round_bytes": [
+      [
+        "R1",
+        228476
+      ],
+      [
+        "R2",
+        114722
+      ],
+      [
+        "R3",
+        128
+      ],
+      [
+        "R4",
+        328
+      ],
+      [
+        "R5",
+        972
+      ],
+      [
+        "R6",
+        907
+      ]
+    ]
+  },
+  "proving": []
+}

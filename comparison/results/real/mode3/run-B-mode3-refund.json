@@ -1,0 +1,386 @@
+{
+  "design": "B",
+  "mode": 3,
+  "path": "refund",
+  "dev_mode": false,
+  "outcome": "completed",
+  "transactions": [
+    {
+      "label": "tag 13 InitializeNativeXmrScalar",
+      "hash": "5f7cab3b9c0461139c28f7900bd8404e40b1425cd39135760df5d2c263a6069f",
+      "kind": "privacy-preserving",
+      "block_id": 9540,
+      "block_timestamp_ms": 1796776869699,
+      "success": true,
+      "tx_bytes": 237375,
+      "gas_exec": 409764,
+      "gas_stor": 237375,
+      "fee_base": 5177112,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 532727
+    },
+    {
+      "label": "FundNative",
+      "hash": "3fb5951b9a3e5ce6b030a8c817fab1da4ccb3f83e642ea4b9841161ee764f247",
+      "kind": "privacy-preserving",
+      "block_id": 10091,
+      "block_timestamp_ms": 1796777420706,
+      "success": true,
+      "tx_bytes": 237375,
+      "gas_exec": 409764,
+      "gas_stor": 237375,
+      "fee_base": 5177112,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 549827
+    },
+    {
+      "label": "Maker credits one unit to the shared escrow",
+      "hash": "ecd34d82fe2e1d8b46d899270f6a8b7ee2fe8afd2dc1d9ff05abb66dc7f355d7",
+      "kind": "privacy-preserving",
+      "block_id": 11288,
+      "block_timestamp_ms": 1796778617735,
+      "success": true,
+      "tx_bytes": 237302,
+      "gas_exec": 409764,
+      "gas_stor": 237302,
+      "fee_base": 5176528,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 479350
+    },
+    {
+      "label": "tag 16 RefundNativeXmrScalar",
+      "hash": "3dcc10ca651f8e632eccfcf9d620fe310ef47a9bd02c5ce4712fc8242ec01ff1",
+      "kind": "privacy-preserving",
+      "block_id": 12819,
+      "block_timestamp_ms": 1796780148761,
+      "success": true,
+      "tx_bytes": 237383,
+      "gas_exec": 409764,
+      "gas_stor": 237383,
+      "fee_base": 5177176,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 757974
+    }
+  ],
+  "notes": [
+    "setup: private account funded (1 transactions, in proof)",
+    "setup: private account funded (1 transactions, in proof)",
+    "bypass refused: Maker moves escrow funds without the program: the wallet refused or the sequencer rejected it: Failed to build transaction: Program violated execution rules",
+    "grief: the Maker spent the escrow's note with a one-unit credit (fee 5176528 base, 478338 ms to prove)",
+    "grief: the Taker's refund built before the Maker's credit was refused: tag 16 on the spent state: transaction 40b8f86e55efdf1350a855c95510012e15b1815ea58011a22430f71efd628766 not included",
+    "Maker decrypted the escrow's new private state with the shared viewing key, read the Taker's share and rebuilt the Monero spend key"
+  ],
+  "windows_ms": [
+    1796777237000,
+    1796778137000,
+    1796781737000
+  ],
+  "scan": {
+    "first_block": 8405,
+    "last_block": 12820,
+    "transactions": [
+      {
+        "block_id": 8715,
+        "hash": "38b81c93408d66ed9d41b7254cb48d2f4e33a01349f0af3fbf8c9c073f3e6b73",
+        "system": false,
+        "kind": "privacy-preserving",
+        "bytes": 235661,
+        "root_account": "7VDm7YRPvi",
+        "root_program": "1111111111",
+        "root_tag": 0,
+        "root_message_bytes": 49,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "7VDm7YRPvi@1111111111 Signer"
+        ],
+        "private_actions": 7,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "[PublicToPrivate(Delivery { envelope: MessageEnvelope { from: Actor { account_id: 7VDm7YRPvimbZgCzuFqCGf6RwPsTV3XY5W9DzT71oain, program_account_id: 11111111111111111111111111111111 }, to: Actor { account_id: HWF4TdNNWoqY9YKg3g7kbL2Y9gEkpmQ25oqgzkCUwA2Q, program_account_id: 11111111111111111111111111111111 }, message: [1, 0, 194, 235, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, grants: {}, pda_seeds: {} }), EndPrivateSubtree]",
+        "validity": "ValidityWindows { blocks: ValidityWindow { from: None, to: None }, timestamps: ValidityWindow { from: None, to: None } }",
+        "program_image_claims": "[]",
+        "proof_bytes": 223051,
+        "found": [
+          "taker account (private)",
+          "taker alias (blinded)"
+        ],
+        "fee": [
+          409764,
+          235661,
+          5163400
+        ]
+      },
+      {
+        "block_id": 9007,
+        "hash": "7b91fc2d2d4e124851653ee4b0d64d64dfdaf1bf9f16d4ea5321af8d33c5d2e4",
+        "system": false,
+        "kind": "privacy-preserving",
+        "bytes": 235661,
+        "root_account": "6AtC7ekAeM",
+        "root_program": "1111111111",
+        "root_tag": 0,
+        "root_message_bytes": 49,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "6AtC7ekAeM@1111111111 Signer"
+        ],
+        "private_actions": 7,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "[PublicToPrivate(Delivery { envelope: MessageEnvelope { from: Actor { account_id: 6AtC7ekAeMXh9QgiBoUnsb69SVEnCy9DMhCy4nmJDbkh, program_account_id: 11111111111111111111111111111111 }, to: Actor { account_id: 8Y5Cfh8SnxNrMnbSeFcpRYd4P5GhQ6wo5j4Mk86jxPGN, program_account_id: 11111111111111111111111111111111 }, message: [1, 0, 194, 235, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, grants: {}, pda_seeds: {} }), EndPrivateSubtree]",
+        "validity": "ValidityWindows { blocks: ValidityWindow { from: None, to: None }, timestamps: ValidityWindow { from: None, to: None } }",
+        "program_image_claims": "[]",
+        "proof_bytes": 223051,
+        "found": [
+          "maker account (private)",
+          "maker alias (blinded)"
+        ],
+        "fee": [
+          409764,
+          235661,
+          5163400
+        ]
+      },
+      {
+        "block_id": 9540,
+        "hash": "5f7cab3b9c0461139c28f7900bd8404e40b1425cd39135760df5d2c263a6069f",
+        "system": false,
+        "kind": "privacy-preserving",
+        "bytes": 237375,
+        "root_account": "",
+        "root_program": "",
+        "root_tag": null,
+        "root_message_bytes": 0,
+        "witness_entries": 0,
+        "nonce_signers": 0,
+        "public_actors": [
+          "5eMLvcGKqk@1111111111 None"
+        ],
+        "private_actions": 7,
+        "async_publications": 0,
+        "recovery_bindings": 1,
+        "boundary": "[PrivateToPublic(Delivery { envelope: MessageEnvelope { from: Actor { account_id: Czsok9j87xuxuKrmK2ayLEoxbQrH75AMjKuNaK7TaNTX, program_account_id: 11111111111111111111111111111111 }, to: Actor { account_id: 5eMLvcGKqkd2jjPs37Ftzz6LsCq7ZL3EDE8XiNYa6sYt, program_account_id: 11111111111111111111111111111111 }, message: [1, 24, 255, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, grants: {}, pda_seeds: {} }), EndPublicSubtree]",
+        "validity": "ValidityWindows { blocks: ValidityWindow { from: None, to: None }, timestamps: ValidityWindow { from: None, to: Some(1796778137000) } }",
+        "program_image_claims": "[Disclosed { account_id: UHhX2RSgsfWGe7RCMKJVX1qQs74pQzZ8km4y27VH1ug, image_id: [2865157456, 2243010751, 1235668404, 498466606, 802282374, 3355464445, 1622360292, 2126993432] }]",
+        "proof_bytes": 223051,
+        "found": [
+          "escrow program (B)",
+          "refund time R (u64 LE)"
+        ],
+        "fee": [
+          409764,
+          237375,
+          5177112
+        ]
+      },
+      {
+        "block_id": 10091,
+        "hash": "3fb5951b9a3e5ce6b030a8c817fab1da4ccb3f83e642ea4b9841161ee764f247",
+        "system": false,
+        "kind": "privacy-preserving",
+        "bytes": 237375,
+        "root_account": "",
+        "root_program": "",
+        "root_tag": null,
+        "root_message_bytes": 0,
+        "witness_entries": 0,
+        "nonce_signers": 0,
+        "public_actors": [
+          "5eMLvcGKqk@1111111111 None"
+        ],
+        "private_actions": 7,
+        "async_publications": 0,
+        "recovery_bindings": 1,
+        "boundary": "[PrivateToPublic(Delivery { envelope: MessageEnvelope { from: Actor { account_id: 6LSSgHSJoy4Xp1vr5FtoiJSu3UoMVW3efj8my4dAJ7eL, program_account_id: 11111111111111111111111111111111 }, to: Actor { account_id: 5eMLvcGKqkd2jjPs37Ftzz6LsCq7ZL3EDE8XiNYa6sYt, program_account_id: 11111111111111111111111111111111 }, message: [1, 24, 255, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, grants: {}, pda_seeds: {} }), EndPublicSubtree]",
+        "validity": "ValidityWindows { blocks: ValidityWindow { from: None, to: None }, timestamps: ValidityWindow { from: None, to: Some(1796778137000) } }",
+        "program_image_claims": "[Disclosed { account_id: UHhX2RSgsfWGe7RCMKJVX1qQs74pQzZ8km4y27VH1ug, image_id: [2865157456, 2243010751, 1235668404, 498466606, 802282374, 3355464445, 1622360292, 2126993432] }]",
+        "proof_bytes": 223051,
+        "found": [
+          "escrow program (B)",
+          "refund time R (u64 LE)"
+        ],
+        "fee": [
+          409764,
+          237375,
+          5177112
+        ]
+      },
+      {
+        "block_id": 11288,
+        "hash": "ecd34d82fe2e1d8b46d899270f6a8b7ee2fe8afd2dc1d9ff05abb66dc7f355d7",
+        "system": false,
+        "kind": "privacy-preserving",
+        "bytes": 237302,
+        "root_account": "",
+        "root_program": "",
+        "root_tag": null,
+        "root_message_bytes": 0,
+        "witness_entries": 0,
+        "nonce_signers": 0,
+        "public_actors": [
+          "5eMLvcGKqk@1111111111 None"
+        ],
+        "private_actions": 7,
+        "async_publications": 0,
+        "recovery_bindings": 1,
+        "boundary": "[PrivateToPublic(Delivery { envelope: MessageEnvelope { from: Actor { account_id: AbKedKGrU3cE4nFqSGKdihWLNs5HeFPxS2ab6AFLRMrA, program_account_id: 11111111111111111111111111111111 }, to: Actor { account_id: 5eMLvcGKqkd2jjPs37Ftzz6LsCq7ZL3EDE8XiNYa6sYt, program_account_id: 11111111111111111111111111111111 }, message: [1, 208, 252, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, grants: {}, pda_seeds: {} }), EndPublicSubtree]",
+        "validity": "ValidityWindows { blocks: ValidityWindow { from: None, to: None }, timestamps: ValidityWindow { from: None, to: None } }",
+        "program_image_claims": "[]",
+        "proof_bytes": 223051,
+        "found": [],
+        "fee": [
+          409764,
+          237302,
+          5176528
+        ]
+      },
+      {
+        "block_id": 12819,
+        "hash": "3dcc10ca651f8e632eccfcf9d620fe310ef47a9bd02c5ce4712fc8242ec01ff1",
+        "system": false,
+        "kind": "privacy-preserving",
+        "bytes": 237383,
+        "root_account": "",
+        "root_program": "",
+        "root_tag": null,
+        "root_message_bytes": 0,
+        "witness_entries": 0,
+        "nonce_signers": 0,
+        "public_actors": [
+          "5eMLvcGKqk@1111111111 None"
+        ],
+        "private_actions": 7,
+        "async_publications": 0,
+        "recovery_bindings": 1,
+        "boundary": "[PrivateToPublic(Delivery { envelope: MessageEnvelope { from: Actor { account_id: 8kHwF6PSZ5gcXLkHLwBKA2DrSWi7kS6Rvho3ktkAzXHc, program_account_id: 11111111111111111111111111111111 }, to: Actor { account_id: 5eMLvcGKqkd2jjPs37Ftzz6LsCq7ZL3EDE8XiNYa6sYt, program_account_id: 11111111111111111111111111111111 }, message: [1, 88, 255, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, grants: {}, pda_seeds: {} }), EndPublicSubtree]",
+        "validity": "ValidityWindows { blocks: ValidityWindow { from: None, to: None }, timestamps: ValidityWindow { from: Some(1796778137000), to: Some(1796781737000) } }",
+        "program_image_claims": "[Disclosed { account_id: UHhX2RSgsfWGe7RCMKJVX1qQs74pQzZ8km4y27VH1ug, image_id: [2865157456, 2243010751, 1235668404, 498466606, 802282374, 3355464445, 1622360292, 2126993432] }]",
+        "proof_bytes": 223051,
+        "found": [
+          "escrow program (B)",
+          "refund time R (u64 LE)",
+          "punish time P (u64 LE)"
+        ],
+        "fee": [
+          409764,
+          237383,
+          5177176
+        ]
+      }
+    ],
+    "quiet_system_transactions": 8832,
+    "state": [
+      {
+        "label": "escrow program (B)",
+        "account": "UHhX2RSgsfWGe7RCMKJVX1qQs74pQzZ8km4y27VH1ug",
+        "exists": true,
+        "bytes": 191,
+        "found": []
+      },
+      {
+        "label": "escrow account",
+        "account": "9817qeNjkwy456bATo9v5PsLxiJ7enm79TGF2N1uSD5J",
+        "exists": false,
+        "bytes": 0,
+        "found": []
+      },
+      {
+        "label": "taker account (private)",
+        "account": "HWF4TdNNWoqY9YKg3g7kbL2Y9gEkpmQ25oqgzkCUwA2Q",
+        "exists": false,
+        "bytes": 0,
+        "found": []
+      },
+      {
+        "label": "maker account (private)",
+        "account": "8Y5Cfh8SnxNrMnbSeFcpRYd4P5GhQ6wo5j4Mk86jxPGN",
+        "exists": false,
+        "bytes": 0,
+        "found": []
+      },
+      {
+        "label": "escrow nullifier public key",
+        "account": "C78Jer7G4jRyhCSDtRc4ym8TftJncbzNF1Xo9JcqpVPW",
+        "exists": false,
+        "bytes": 0,
+        "found": []
+      }
+    ],
+    "unseen": [
+      "swap id",
+      "escrow account",
+      "LEZ amount (u128 LE)",
+      "maker share point (Ed25519)",
+      "taker share point (Ed25519)",
+      "maker share digest",
+      "taker share digest",
+      "maker share scalar (LE)",
+      "taker share scalar (LE)",
+      "maker share PoK",
+      "taker share PoK",
+      "Monero shared public spend key",
+      "terms hash",
+      "escrow nullifier public key"
+    ]
+  },
+  "setup": {
+    "check_share_us": [
+      133,
+      118
+    ],
+    "make_share_us": [
+      121,
+      99
+    ],
+    "round_bytes": [
+      [
+        "taker to maker: point, proof of knowledge",
+        96
+      ],
+      [
+        "maker to taker: point, proof of knowledge",
+        96
+      ]
+    ]
+  },
+  "proving": [
+    {
+      "label": "tag 13 InitializeNativeXmrScalar",
+      "dev_mode": false,
+      "prove_ms": 531715,
+      "peak_rss_mib": 29.66015625,
+      "tx_bytes": 237375,
+      "proof_bytes": 223051
+    },
+    {
+      "label": "FundNative",
+      "dev_mode": false,
+      "prove_ms": 548806,
+      "peak_rss_mib": 29.66015625,
+      "tx_bytes": 237375,
+      "proof_bytes": 223051
+    },
+    {
+      "label": "Maker credits one unit to the shared escrow",
+      "dev_mode": false,
+      "prove_ms": 478338,
+      "peak_rss_mib": 29.671875,
+      "tx_bytes": 237302,
+      "proof_bytes": 223051
+    },
+    {
+      "label": "tag 16 RefundNativeXmrScalar",
+      "dev_mode": false,
+      "prove_ms": 757413,
+      "peak_rss_mib": 30.2890625,
+      "tx_bytes": 237383,
+      "proof_bytes": 223051
+    }
+  ]
+}

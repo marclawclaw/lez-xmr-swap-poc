@@ -5,3 +5,6 @@ target/
 # Editor and OS clutter
 *.swp
 .DS_Store
+
+# Symlinks run.sh makes to the Gateway worktrees
+comparison/work/

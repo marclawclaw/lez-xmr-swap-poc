@@ -1,0 +1,11 @@
+[package]
+name = "escrow-methods-b"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[build-dependencies]
+risc0-build = "=3.0.7"
+
+[package.metadata.risc0]
+methods = ["../../work/gw-b/lez/escrow/methods/guest"]

@@ -1,0 +1,420 @@
+{
+  "design": "A",
+  "mode": 1,
+  "path": "claim",
+  "dev_mode": true,
+  "outcome": "completed",
+  "transactions": [
+    {
+      "label": "tag 13 InitializeNativeXmr",
+      "hash": "07d7bd263730ca673919f4b9becc7c6eb5e4ee35fb1eba675b78072b1cc2c1c6",
+      "kind": "public",
+      "block_id": 1367,
+      "block_timestamp_ms": 1796762667408,
+      "success": true,
+      "tx_bytes": 988,
+      "gas_exec": 62102,
+      "gas_stor": 988,
+      "fee_base": 504720,
+      "tip": 0,
+      "refund": 303184,
+      "wall_ms": 369
+    },
+    {
+      "label": "FundNative",
+      "hash": "6663f9d3c379dc4ef36fd2afa98bf4abb1b0acbff692318896d82866b481f4cf",
+      "kind": "public",
+      "block_id": 1368,
+      "block_timestamp_ms": 1796762668408,
+      "success": true,
+      "tx_bytes": 866,
+      "gas_exec": 31548,
+      "gas_stor": 866,
+      "fee_base": 259312,
+      "tip": 0,
+      "refund": 547616,
+      "wall_ms": 816
+    },
+    {
+      "label": "tag 14 AuthorizeNativeXmrClaim",
+      "hash": "2bf90319fb8ecc298f256dc7fb92e9613762da2968d22490092b4799a028c7e9",
+      "kind": "public",
+      "block_id": 1369,
+      "block_timestamp_ms": 1796762669409,
+      "success": true,
+      "tx_bytes": 635,
+      "gas_exec": 33870,
+      "gas_stor": 635,
+      "fee_base": 276040,
+      "tip": 0,
+      "refund": 529040,
+      "wall_ms": 1121
+    },
+    {
+      "label": "tag 15 ClaimNativeXmr (aggregate)",
+      "hash": "9a77370e801a9369292678b4184fc88a1b01fd54c5072c7575773b9d7deca4ae",
+      "kind": "public",
+      "block_id": 1370,
+      "block_timestamp_ms": 1796762670408,
+      "success": true,
+      "tx_bytes": 800,
+      "gas_exec": 26013,
+      "gas_stor": 800,
+      "fee_base": 214504,
+      "tip": 0,
+      "refund": 591896,
+      "wall_ms": 1005
+    }
+  ],
+  "notes": [
+    "off-chain setup (keys, two DLEQ proofs, Stage A, both MuSig2 sessions, Stage B): 1716 ms",
+    "Taker extracted the Maker's share from the claim signature on chain and rebuilt the Monero spend key"
+  ],
+  "windows_ms": [
+    1796762686000,
+    1796762706000,
+    1796762726000
+  ],
+  "scan": {
+    "first_block": 1364,
+    "last_block": 1370,
+    "transactions": [
+      {
+        "block_id": 1364,
+        "hash": "c80a02f71bedbc0032976a00fb2626cae177ce387028f92b162f513de285ae37",
+        "system": false,
+        "kind": "public",
+        "bytes": 588,
+        "root_account": "7VDm7YRPvi",
+        "root_program": "1111111111",
+        "root_tag": 0,
+        "root_message_bytes": 49,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "7VDm7YRPvi@1111111111 Signer",
+          "taker account@1111111111 None"
+        ],
+        "private_actions": 0,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "",
+        "validity": "",
+        "program_image_claims": "",
+        "proof_bytes": 0,
+        "found": [
+          "taker account"
+        ],
+        "fee": [
+          0,
+          588,
+          4704
+        ]
+      },
+      {
+        "block_id": 1365,
+        "hash": "1a92740eab7ccd5004e1b128bbf0d7cf9d7f2f9f0a6c9ecb2e0739e620c0656e",
+        "system": false,
+        "kind": "public",
+        "bytes": 588,
+        "root_account": "7VDm7YRPvi",
+        "root_program": "1111111111",
+        "root_tag": 0,
+        "root_message_bytes": 49,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "7VDm7YRPvi@1111111111 Signer",
+          "maker account@1111111111 None"
+        ],
+        "private_actions": 0,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "",
+        "validity": "",
+        "program_image_claims": "",
+        "proof_bytes": 0,
+        "found": [
+          "maker account"
+        ],
+        "fee": [
+          0,
+          588,
+          4704
+        ]
+      },
+      {
+        "block_id": 1367,
+        "hash": "07d7bd263730ca673919f4b9becc7c6eb5e4ee35fb1eba675b78072b1cc2c1c6",
+        "system": false,
+        "kind": "public",
+        "bytes": 988,
+        "root_account": "escrow account",
+        "root_program": "escrow program (A)",
+        "root_tag": 6,
+        "root_message_bytes": 385,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "escrow account@escrow program (A) None",
+          "taker account@escrow program (A) Signer"
+        ],
+        "private_actions": 0,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "",
+        "validity": "",
+        "program_image_claims": "",
+        "proof_bytes": 0,
+        "found": [
+          "escrow program (A)",
+          "swap id",
+          "escrow account",
+          "LEZ amount (u128 LE)",
+          "refund time R (u64 LE)",
+          "punish time P (u64 LE)",
+          "maker DLEQ transcript commitment",
+          "taker DLEQ transcript commitment",
+          "claim aggregate key",
+          "refund aggregate key",
+          "claim partial commitment",
+          "Stage B commitment (terms hash)",
+          "taker account",
+          "maker account"
+        ],
+        "fee": [
+          62102,
+          988,
+          504720
+        ]
+      },
+      {
+        "block_id": 1368,
+        "hash": "6663f9d3c379dc4ef36fd2afa98bf4abb1b0acbff692318896d82866b481f4cf",
+        "system": false,
+        "kind": "public",
+        "bytes": 866,
+        "root_account": "escrow account",
+        "root_program": "escrow program (A)",
+        "root_tag": 2,
+        "root_message_bytes": 33,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "escrow account@1111111111 None",
+          "escrow account@escrow program (A) None",
+          "taker account@1111111111 Signer",
+          "claim aggregate account@1111111111 None",
+          "refund aggregate account@1111111111 None"
+        ],
+        "private_actions": 0,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "",
+        "validity": "",
+        "program_image_claims": "",
+        "proof_bytes": 0,
+        "found": [
+          "escrow program (A)",
+          "swap id",
+          "escrow account",
+          "taker account",
+          "claim aggregate account",
+          "refund aggregate account"
+        ],
+        "fee": [
+          31548,
+          866,
+          259312
+        ]
+      },
+      {
+        "block_id": 1369,
+        "hash": "2bf90319fb8ecc298f256dc7fb92e9613762da2968d22490092b4799a028c7e9",
+        "system": false,
+        "kind": "public",
+        "bytes": 635,
+        "root_account": "escrow account",
+        "root_program": "escrow program (A)",
+        "root_tag": 7,
+        "root_message_bytes": 65,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "escrow account@escrow program (A) None",
+          "taker account@escrow program (A) Signer"
+        ],
+        "private_actions": 0,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "",
+        "validity": "",
+        "program_image_claims": "",
+        "proof_bytes": 0,
+        "found": [
+          "escrow program (A)",
+          "swap id",
+          "escrow account",
+          "taker withheld claim partial",
+          "taker account"
+        ],
+        "fee": [
+          33870,
+          635,
+          276040
+        ]
+      },
+      {
+        "block_id": 1370,
+        "hash": "9a77370e801a9369292678b4184fc88a1b01fd54c5072c7575773b9d7deca4ae",
+        "system": false,
+        "kind": "public",
+        "bytes": 800,
+        "root_account": "escrow account",
+        "root_program": "escrow program (A)",
+        "root_tag": 8,
+        "root_message_bytes": 33,
+        "witness_entries": 1,
+        "nonce_signers": 1,
+        "public_actors": [
+          "maker account@1111111111 None",
+          "escrow account@1111111111 None",
+          "escrow account@escrow program (A) None",
+          "claim aggregate account@escrow program (A) Signer"
+        ],
+        "private_actions": 0,
+        "async_publications": 0,
+        "recovery_bindings": 0,
+        "boundary": "",
+        "validity": "",
+        "program_image_claims": "",
+        "proof_bytes": 0,
+        "found": [
+          "escrow program (A)",
+          "swap id",
+          "escrow account",
+          "claim aggregate key",
+          "maker account",
+          "claim aggregate account"
+        ],
+        "fee": [
+          26013,
+          800,
+          214504
+        ]
+      }
+    ],
+    "quiet_system_transactions": 14,
+    "state": [
+      {
+        "label": "escrow program (A)",
+        "account": "Ce2XQWRvvdjBMYVXdEHF26prH8B7RUCqykPE4H6KRqyH",
+        "exists": true,
+        "bytes": 191,
+        "found": []
+      },
+      {
+        "label": "escrow account",
+        "account": "8qdk2CQWwG5H7fpqbEjD2k8JoG2YdJpVYbmRwJhmeg3N",
+        "exists": true,
+        "bytes": 507,
+        "found": [
+          "escrow program (A)",
+          "swap id",
+          "LEZ amount (u128 LE)",
+          "refund time R (u64 LE)",
+          "punish time P (u64 LE)",
+          "maker DLEQ transcript commitment",
+          "taker DLEQ transcript commitment",
+          "claim aggregate key",
+          "refund aggregate key",
+          "claim partial commitment",
+          "Stage B commitment (terms hash)",
+          "taker account",
+          "maker account",
+          "claim aggregate account",
+          "refund aggregate account"
+        ]
+      },
+      {
+        "label": "taker account",
+        "account": "9o28YH5GxumGkSP58GMACGk3HLqLSWyjNM8RsZAcKncr",
+        "exists": true,
+        "bytes": 141,
+        "found": []
+      },
+      {
+        "label": "maker account",
+        "account": "8o1KQ1xQgGCvymu5ChyVinSLjL1EeYS1esoGXJfwZAo3",
+        "exists": true,
+        "bytes": 72,
+        "found": []
+      },
+      {
+        "label": "claim aggregate account",
+        "account": "BgNUp8qPyujssQkJWyNUyRxguYVocLCs7wHipNwBpEpR",
+        "exists": true,
+        "bytes": 141,
+        "found": []
+      },
+      {
+        "label": "refund aggregate account",
+        "account": "DHnYnD81hTbuESnztQWFYWGGRRoAbYExWUm1dGeVbksb",
+        "exists": true,
+        "bytes": 72,
+        "found": []
+      }
+    ],
+    "unseen": [
+      "maker share point (Ed25519)",
+      "taker share point (Ed25519)",
+      "maker share point (secp256k1)",
+      "taker share point (secp256k1)",
+      "maker share scalar (BE)",
+      "taker share scalar (BE)",
+      "maker share scalar (LE)",
+      "taker share scalar (LE)",
+      "Monero shared public spend key",
+      "Monero shared public view key",
+      "Monero private view key"
+    ]
+  },
+  "setup": {
+    "dleq_proof_wire_bytes": 56714,
+    "dleq_prove_us": [
+      193237,
+      188630
+    ],
+    "dleq_verify_us": [
+      185607,
+      186309
+    ],
+    "round_bytes": [
+      [
+        "R1",
+        228476
+      ],
+      [
+        "R2",
+        114722
+      ],
+      [
+        "R3",
+        128
+      ],
+      [
+        "R4",
+        328
+      ],
+      [
+        "R5",
+        972
+      ],
+      [
+        "R6",
+        907
+      ]
+    ]
+  },
+  "proving": []
+}

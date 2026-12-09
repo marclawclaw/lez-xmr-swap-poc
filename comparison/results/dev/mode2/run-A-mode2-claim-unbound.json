@@ -1,0 +1,207 @@
+{
+  "design": "A",
+  "mode": 2,
+  "path": "claim-unbound",
+  "dev_mode": true,
+  "outcome": "failed: the claim reverted for want of a recovery binding, which spent the claim aggregate account's only nonce",
+  "transactions": [
+    {
+      "label": "tag 13 InitializeNativeXmr",
+      "hash": "483bd38d15c820f0a2b03e81c0ff7950d18f23551df083aba907aeeb8a0a34fe",
+      "kind": "privacy-preserving",
+      "block_id": 3221,
+      "block_timestamp_ms": 1796764521468,
+      "success": true,
+      "tx_bytes": 14936,
+      "gas_exec": 471866,
+      "gas_stor": 237949,
+      "fee_base": 5678520,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 1183
+    },
+    {
+      "label": "FundNative",
+      "hash": "86794a070ab1adcabe74e7fb5e1adc895a46e1cfc2f58091e721bfcd390c1be4",
+      "kind": "privacy-preserving",
+      "block_id": 3222,
+      "block_timestamp_ms": 1796764522469,
+      "success": true,
+      "tx_bytes": 16024,
+      "gas_exec": 441312,
+      "gas_stor": 239037,
+      "fee_base": 5442792,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 882
+    },
+    {
+      "label": "tag 14 AuthorizeNativeXmrClaim",
+      "hash": "790fdbf845cd9714894b94c47ed15f9c08f0f93908ecc9265620953e2f4b7034",
+      "kind": "privacy-preserving",
+      "block_id": 3223,
+      "block_timestamp_ms": 1796764523468,
+      "success": true,
+      "tx_bytes": 14551,
+      "gas_exec": 443634,
+      "gas_stor": 237564,
+      "fee_base": 5449584,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 1071
+    },
+    {
+      "label": "tag 15 ClaimNativeXmr (aggregate, payout published)",
+      "hash": "dba21764120c89512ee27ef1c1aec53112acd4223ce38c1ac0bb5765a431288d",
+      "kind": "public",
+      "block_id": 3224,
+      "block_timestamp_ms": 1796764524468,
+      "success": false,
+      "tx_bytes": 735,
+      "gas_exec": 26013,
+      "gas_stor": 735,
+      "fee_base": 213984,
+      "tip": 0,
+      "refund": 591896,
+      "wall_ms": 1006
+    },
+    {
+      "label": "recovery binding for the private payout alias (A only)",
+      "hash": "ebff2e69065b285c303dc6d69ce51f3579a57d22fa090c38e070730ed59d7bb4",
+      "kind": "privacy-preserving",
+      "block_id": 3225,
+      "block_timestamp_ms": 1796764525469,
+      "success": true,
+      "tx_bytes": 15942,
+      "gas_exec": 409764,
+      "gas_stor": 238955,
+      "fee_base": 5189752,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 790
+    },
+    {
+      "label": "recovery binding for the private payout alias (A only)",
+      "hash": "73a6c77538068f0f9e5c13d116c816aa54f15081f7b22fefccb3add8e7f6fb81",
+      "kind": "privacy-preserving",
+      "block_id": 3226,
+      "block_timestamp_ms": 1796764526469,
+      "success": true,
+      "tx_bytes": 15942,
+      "gas_exec": 409764,
+      "gas_stor": 238955,
+      "fee_base": 5189752,
+      "tip": 0,
+      "refund": 0,
+      "wall_ms": 1031
+    },
+    {
+      "label": "tag 16 RefundNativeXmr (aggregate, payout published)",
+      "hash": "ff17916264af4944c521493861b4cf134198a305db604f0cb62c083e02950577",
+      "kind": "public",
+      "block_id": 3280,
+      "block_timestamp_ms": 1796764580468,
+      "success": true,
+      "tx_bytes": 735,
+      "gas_exec": 26350,
+      "gas_stor": 735,
+      "fee_base": 216680,
+      "tip": 0,
+      "refund": 589200,
+      "wall_ms": 847
+    }
+  ],
+  "notes": [
+    "setup: private account funded (1 transactions, in proof)",
+    "setup: private account funded (1 transactions, in proof)",
+    "tag 15 ClaimNativeXmr (aggregate, payout published): included but REVERTED, charged 213984 base fee",
+    "Taker extracted the Maker's share from the claim signature on chain (a REVERTED transaction) and rebuilt the Monero spend key",
+    "the pre-signed claim cannot be sent again: sendTransaction refused: ErrorObject { code: InvalidParams, message: \"Refused against the head state: Invalid input: Signer FsT1sL5ibWsUVH8oTeT4fyGkZYAPt2aSVerK3hhjmfgK's nonce 0 is below its account's nonce 1\", data: None }",
+    "Taker refund at R succeeded: the Taker holds the LEZ again and both Monero shares; the Maker has neither"
+  ],
+  "windows_ms": [
+    1796764549000,
+    1796764579000,
+    1796764599000
+  ],
+  "scan": null,
+  "setup": {
+    "dleq_proof_wire_bytes": 56714,
+    "dleq_prove_us": [
+      210157,
+      214739
+    ],
+    "dleq_verify_us": [
+      209439,
+      213173
+    ],
+    "round_bytes": [
+      [
+        "R1",
+        228476
+      ],
+      [
+        "R2",
+        114722
+      ],
+      [
+        "R3",
+        128
+      ],
+      [
+        "R4",
+        328
+      ],
+      [
+        "R5",
+        972
+      ],
+      [
+        "R6",
+        907
+      ]
+    ]
+  },
+  "proving": [
+    {
+      "label": "tag 13 InitializeNativeXmr",
+      "dev_mode": true,
+      "prove_ms": 428,
+      "peak_rss_mib": 32.21875,
+      "tx_bytes": 14936,
+      "proof_bytes": 38
+    },
+    {
+      "label": "FundNative",
+      "dev_mode": true,
+      "prove_ms": 343,
+      "peak_rss_mib": 32.21875,
+      "tx_bytes": 16024,
+      "proof_bytes": 38
+    },
+    {
+      "label": "tag 14 AuthorizeNativeXmrClaim",
+      "dev_mode": true,
+      "prove_ms": 315,
+      "peak_rss_mib": 32.21875,
+      "tx_bytes": 14551,
+      "proof_bytes": 38
+    },
+    {
+      "label": "recovery binding for the private payout alias (A only)",
+      "dev_mode": true,
+      "prove_ms": 215,
+      "peak_rss_mib": 32.21875,
+      "tx_bytes": 15942,
+      "proof_bytes": 38
+    },
+    {
+      "label": "recovery binding for the private payout alias (A only)",
+      "dev_mode": true,
+      "prove_ms": 218,
+      "peak_rss_mib": 32.21875,
+      "tx_bytes": 15942,
+      "proof_bytes": 38
+    }
+  ]
+}
